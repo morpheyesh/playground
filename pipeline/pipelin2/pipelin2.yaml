@@ -1,0 +1,34 @@
+pipeline:
+  name: "pipelin2"
+  description: "Second pipeline for data processing"
+  version: "1.0.0"
+
+image: "my-registry/pipelin2:latest"
+
+# DAG schedule configuration
+schedule: "@daily"
+
+settings:
+  data_source: "database_export"
+  landing_zone: "/data/landing/pipelin2"
+  cleaned_zone: "/data/cleaned/pipelin2"
+  target_database: "analytics_db"
+  target_table: "pipelin2_data"
+  
+  # View creation settings
+  create_view: false
+  view_name: "pipelin2_summary_view"
+  view_query: "SELECT * FROM pipelin2_data WHERE status = 'active'"
+  
+  check_interval: "6h"
+  retention_days: 60
+  
+  data_quality:
+    min_rows: 50
+    required_columns: ["id", "created_at", "status", "amount"]
+    null_threshold: 0.05
+    
+  alerts:
+    email: ["data-team@company.com"]
+    slack_channel: "#data-pipeline-alerts"
+    webhook_url: "https://hooks.slack.com/services/aaa/bbb/ccc" 

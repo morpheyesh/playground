@@ -1,0 +1,34 @@
+pipeline:
+  name: "pipeline1"
+  description: "First pipeline for data processing"
+  version: "1.0.0"
+
+image: "my-registry/pipeline1:latest"
+
+# DAG schedule configuration
+schedule: "@hourly"
+
+settings:
+  data_source: "external_api"
+  landing_zone: "/data/landing/pipeline1"
+  cleaned_zone: "/data/cleaned/pipeline1"
+  target_database: "analytics_db"
+  target_table: "pipeline1_data"
+  
+  # View creation settings
+  create_view: true
+  view_name: "pipeline1_summary_view"
+  view_query: "SELECT * FROM pipeline1_data WHERE created_date >= CURRENT_DATE - INTERVAL '7 days'"
+  
+  check_interval: "1h"
+  retention_days: 30
+  
+  data_quality:
+    min_rows: 100
+    required_columns: ["id", "timestamp", "value"]
+    null_threshold: 0.1
+    
+  alerts:
+    email: ["admin@company.com"]
+    slack_channel: "#data-alerts"
+    webhook_url: "https://hooks.slack.com/services/xxx/yyy/zzz" 
