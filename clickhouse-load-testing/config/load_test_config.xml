@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<clickhouse>
+    <!-- Performance optimizations for load testing -->
+    <max_connections>1000</max_connections>
+    <max_concurrent_queries>100</max_concurrent_queries>
+    <max_threads>16</max_threads>
+    <max_insert_threads>16</max_insert_threads>
+    
+    <!-- Memory settings -->
+    <max_memory_usage>8589934592</max_memory_usage>  <!-- 8GB -->
+    <max_memory_usage_for_user>8589934592</max_memory_usage_for_user>
+    <max_memory_usage_for_all_queries>10737418240</max_memory_usage_for_all_queries>  <!-- 10GB -->
+    
+    <!-- Query settings -->
+    <max_execution_time>300</max_execution_time>
+    <max_query_size>1073741824</max_query_size>  <!-- 1GB -->
+    <max_ast_elements>1000000</max_ast_elements>
+    <max_expanded_ast_elements>1000000</max_expanded_ast_elements>
+    
+    <!-- Network settings -->
+    <tcp_port>9000</tcp_port>
+    <http_port>8123</http_port>
+    <interserver_http_port>9009</interserver_http_port>
+    
+    <!-- Logging -->
+    <logger>
+        <level>warning</level>
+        <log>/var/log/clickhouse-server/clickhouse-server.log</log>
+        <errorlog>/var/log/clickhouse-server/clickhouse-server.err.log</errorlog>
+        <size>1000M</size>
+        <count>10</count>
+    </logger>
+    
+    <!-- Storage settings -->
+    <path>/var/lib/clickhouse/</path>
+    <tmp_path>/var/lib/clickhouse/tmp/</tmp_path>
+    
+    <!-- Merge tree settings for better performance -->
+    <merge_tree>
+        <parts_to_delay_insert>150</parts_to_delay_insert>
+        <parts_to_throw_insert>300</parts_to_throw_insert>
+        <max_bytes_to_merge_at_max_space_in_pool>2000000000000</max_bytes_to_merge_at_max_space_in_pool>
+    </merge_tree>
+    
+    <!-- Background pool settings -->
+    <background_pool_size>16</background_pool_size>
+    <background_schedule_pool_size>16</background_schedule_pool_size>
+    
+    <!-- Cache settings -->
+    <mark_cache_size>5368709120</mark_cache_size>  <!-- 5GB -->
+    <uncompressed_cache_size>8589934592</uncompressed_cache_size>  <!-- 8GB -->
+</clickhouse> 
